@@ -1,0 +1,30 @@
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .team-portrait img {
+    transition: transform 600ms ease-out;
+  }
+
+  .team-card:hover .team-portrait img {
+    transform: scale(1.03);
+  }
+
+  .team-card:hover .team-portrait::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgb(255 255 255 / 22%) 43%,
+      rgb(255 255 255 / 88%) 50%,
+      rgb(255 255 255 / 28%) 55%,
+      transparent 70%
+    );
+    animation: team-portrait-shine 1200ms linear forwards;
+  }
+}
+
+@keyframes team-portrait-shine {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
